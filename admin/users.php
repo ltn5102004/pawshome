@@ -45,8 +45,11 @@ try {
 	}
 
 	$title = 'Manage users';
-	// Each user with the name of their shelter (LEFT JOIN: most users have none)
-	$users = query($pdo, 'SELECT user.*, shelter.name AS sheltername FROM user
+	// Each user with the name of their shelter (LEFT JOIN: most users have none).
+	// Only the columns the page shows are read - never the password hash, so an admin cannot see it.
+	// Source: OWASP (no date) Password Storage Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+	$users = query($pdo, 'SELECT user.id, user.name, user.email, user.role, user.shelterid, user.datejoined,
+		shelter.name AS sheltername FROM user
 		LEFT JOIN shelter ON shelter.id = user.shelterid ORDER BY user.name')->fetchAll();
 	$output = loadTemplate('admin/users.html.php', ['users' => $users, 'shelters' => findAll($pdo, 'shelter', 'name')]);
 } catch (PDOException $e) {

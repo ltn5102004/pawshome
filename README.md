@@ -135,6 +135,7 @@ Harvard style, alphabetical by author. Accessed dates should be the date the pag
 - MySQL (no date) *MySQL 8.0 Reference Manual: SELECT Statement* (JOIN, GROUP BY, LIMIT / OFFSET). Available at: https://dev.mysql.com/doc/refman/8.0/en/select.html (Accessed: 3 November 2026).
 - OWASP (no date) *Authentication Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html (Accessed: 6 November 2026).
 - OWASP (no date) *Forgot Password Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html (Accessed: 22 November 2026).
+- OWASP (no date) *Password Storage Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html (Accessed: 29 November 2026).
 - OWASP (no date) *Authorization Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html (Accessed: 6 November 2026).
 - OWASP (no date) *Cross-Site Request Forgery Prevention Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html (Accessed: 3 November 2026).
 - OWASP (no date) *Input Validation Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html (Accessed: 3 November 2026).
