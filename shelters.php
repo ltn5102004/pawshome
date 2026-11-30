@@ -13,7 +13,7 @@ try {
 	$output = loadTemplate('shelters.html.php', ['shelters' => sheltersWithPetCount($pdo)]);
 } catch (PDOException $e) {
 	$title = 'An error has occurred';
-	$output = loadTemplate('error.html.php', ['message' => 'Database error: ' . $e->getMessage()]);
+	$output = databaseErrorPage($e);
 }
 
 include 'templates/layout.html.php';

@@ -17,8 +17,21 @@ A PHP PDO / MySQL CRUD web application built on top of the lab "Jokes" system
    If you imported an older copy of the database, also import `database/add_passwordreset.sql` (adds the `passwordreset` table).
 6. Make `mail-log` writable too (`chmod 777 mail-log`): emails are written there on a computer without a mail server.
 
-If your MySQL user/password are not `root` / empty, edit `includes/DatabaseConnection.php`.
-Contact emails go to `ADMIN_EMAIL` in `includes/Functions.php` (a placeholder, `admin@pawshome.test`; set the real address when deploying).
+Settings that change from one server to another are in `includes/config.php` (database host, name, user,
+password, site address, admin email, development / production). That file is **not** in GitHub: copy
+`includes/config.example.php` to `includes/config.php` and edit it. Without it the example is used, which works
+with a fresh XAMPP (`root`, no password) in production mode.
+
+### Deploying to a live server
+1. Upload the files and import `database/petadopt.sql` into the host's MySQL database.
+2. Create `includes/config.php` from `config.example.php` with the host's database login, the real `SITE_URL`
+   (https://...), the real `ADMIN_EMAIL`, `APP_ENV` = `'production'` and `FORCE_HTTPS` = `true`.
+3. Make `images/pets` and `mail-log` writable by the web server.
+4. Change the passwords of the sample accounts (or delete them) before the site is public.
+
+In production a database error only shows "Sorry, something went wrong" (details go to the server error log),
+plain http:// is sent to https://, and every page sends the security headers X-Content-Type-Options,
+X-Frame-Options and Referrer-Policy (Strict-Transport-Security on https). Tests SEC-28 and SEC-29 check this.
 
 ### Emails on localhost (password reset, notifications)
 XAMPP has no mail server, so every email the site sends (password-reset links, adoption-request notifications,
@@ -52,7 +65,8 @@ withdrawrequest.php                             an adopter withdraws their own a
 contact.php                                     contact form → mail() + saved to DB
 admin/                                          admin area (dashboard, review queue, pets, requests,
                                                 shelters, species, users, messages)
-includes/DatabaseConnection.php                 PDO connection
+includes/DatabaseConnection.php                 PDO connection (settings from config.php)
+includes/config.example.php                     server settings template (copy to config.php, which is not in GitHub)
 includes/DatabaseFunctions.php                  query() + generic functions + named functions
 includes/Functions.php                          helpers: escaping, templates, login, validation, upload
 templates/                                      HTML templates (*.html.php), incl. reusable
@@ -134,14 +148,21 @@ Harvard style, alphabetical by author. Accessed dates should be the date the pag
 - MySQL (no date) *MySQL 8.0 Reference Manual: JOIN Clause*. Available at: https://dev.mysql.com/doc/refman/8.0/en/join.html (Accessed: 3 November 2026).
 - MySQL (no date) *MySQL 8.0 Reference Manual: SELECT Statement* (JOIN, GROUP BY, LIMIT / OFFSET). Available at: https://dev.mysql.com/doc/refman/8.0/en/select.html (Accessed: 3 November 2026).
 - OWASP (no date) *Authentication Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html (Accessed: 6 November 2026).
+- OWASP (no date) *Error Handling Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html (Accessed: 30 November 2026).
 - OWASP (no date) *Forgot Password Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html (Accessed: 22 November 2026).
 - OWASP (no date) *Password Storage Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html (Accessed: 29 November 2026).
 - OWASP (no date) *Authorization Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html (Accessed: 6 November 2026).
 - OWASP (no date) *Cross-Site Request Forgery Prevention Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html (Accessed: 3 November 2026).
+- OWASP (no date) *HTTP Security Response Headers Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html (Accessed: 30 November 2026).
 - OWASP (no date) *Input Validation Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html (Accessed: 3 November 2026).
+- OWASP (no date) *Secrets Management Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html (Accessed: 30 November 2026).
 - OWASP (no date) *Session Management Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html (Accessed: 6 November 2026).
 - OWASP (no date) *Unvalidated Redirects and Forwards Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html (Accessed: 3 November 2026).
 - Pantone (2025) *PANTONE 11-4201 Cloud Dancer: Color of the Year 2026*. Available at: https://www.pantone.com/color-of-the-year/2026 (Accessed: 9 November 2026).
+- PHP Group (no date) *define*, PHP Manual. Available at: https://www.php.net/manual/en/function.define.php (Accessed: 30 November 2026).
+- PHP Group (no date) *error_log*, PHP Manual. Available at: https://www.php.net/manual/en/function.error-log.php (Accessed: 30 November 2026).
+- PHP Group (no date) *Runtime Configuration: display_errors and log_errors*, PHP Manual. Available at: https://www.php.net/manual/en/errorfunc.configuration.php (Accessed: 30 November 2026).
+- PHP Group (no date) *require_once*, PHP Manual. Available at: https://www.php.net/manual/en/function.require-once.php (Accessed: 30 November 2026).
 - PHP Group (no date) *header*, PHP Manual (the Location header sends a 302 status). Available at: https://www.php.net/manual/en/function.header.php (Accessed: 22 November 2026). (requireCsrfToken fix, DEF-01)
 - PHP Group (no date) *file_put_contents* (FILE_APPEND, LOCK_EX). Available at: https://www.php.net/manual/en/function.file-put-contents.php (Accessed: 22 November 2026).
 - PHP Group (no date) *hash* (SHA-256). Available at: https://www.php.net/manual/en/function.hash.php (Accessed: 22 November 2026).

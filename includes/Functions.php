@@ -1,6 +1,40 @@
 <?php
 // General helper functions used by the controllers (not database related)
 
+##SERVER SETTINGS AND DEPLOYMENT##
+// Server-specific settings (database login, site address, development / production) live in config.php,
+// which is not in GitHub. A fresh copy of the repository falls back to config.example.php.
+// Source: PHP Group (no date) require_once, PHP Manual. https://www.php.net/manual/en/function.require-once.php
+require_once is_file(__DIR__ . '/config.php') ? __DIR__ . '/config.php' : __DIR__ . '/config.example.php';
+
+// Production: never show PHP errors to visitors (they reveal file paths and code), only write them to the log.
+// Source: PHP Group (no date) Runtime configuration - display_errors, log_errors. https://www.php.net/manual/en/errorfunc.configuration.php
+//         OWASP (no date) Error Handling Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+ini_set('display_errors', APP_ENV === 'development' ? '1' : '0');
+ini_set('log_errors', '1');
+
+// On a live server with HTTPS, send every plain http:// request to the https:// address (301 = moved permanently)
+// Source: PHP Group (no date) header, PHP Manual. https://www.php.net/manual/en/function.header.php
+if (FORCE_HTTPS && empty($_SERVER['HTTPS']) && PHP_SAPI !== 'cli') {
+	header('Location: https://' . parse_url(SITE_URL, PHP_URL_HOST) . $_SERVER['REQUEST_URI'], true, 301);
+	exit;
+}
+
+// Security headers sent with every page:
+//   nosniff        - the browser must not guess file types (an uploaded file cannot be run as a script)
+//   SAMEORIGIN     - other websites cannot show PawsHome inside a frame (clickjacking)
+//   Referrer-Policy - other sites only see our domain, never a full address with a reset token in it
+//   HSTS           - only on HTTPS: the browser keeps using https for one year
+// Source: OWASP (no date) HTTP Security Response Headers Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html
+if (!headers_sent()) {
+	header('X-Content-Type-Options: nosniff');
+	header('X-Frame-Options: SAMEORIGIN');
+	header('Referrer-Policy: strict-origin-when-cross-origin');
+	if (!empty($_SERVER['HTTPS'])) {
+		header('Strict-Transport-Security: max-age=31536000');
+	}
+}
+
 // Source: PHP Group (no date) session_status and session_start, PHP Manual. https://www.php.net/manual/en/function.session-status.php
 // Start the session once so we can remember who is logged in
 // The session cookie is HttpOnly (JavaScript cannot read it, so an XSS bug cannot steal the login) and SameSite=Lax
@@ -22,14 +56,9 @@ if (session_status() === PHP_SESSION_NONE) {
 // Source: PHP Group (no date) date_default_timezone_set, PHP Manual. https://www.php.net/manual/en/function.date-default-timezone-set.php
 date_default_timezone_set('Asia/Ho_Chi_Minh');
 
-// Change this to the real system administrator address
-define('ADMIN_EMAIL', 'admin@pawshome.test');   // placeholder for the public repo - put the real admin address here when deploying
+// ADMIN_EMAIL and SITE_URL are set in includes/config.php (see config.example.php)
 // Folder where pet images are saved (must be writable by the web server)
 define('UPLOAD_DIR', __DIR__ . '/../images/pets/');
-// Address of the site, used to build links inside emails (password reset). It is fixed here on purpose:
-// building it from the Host header would let an attacker send people a reset link to his own site.
-// Source: OWASP (no date) Forgot Password Cheat Sheet ("do not rely on the Host header"). https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
-define('SITE_URL', 'http://localhost/comp1841/coursework');
 // XAMPP on a laptop has no mail server, so every email is ALSO written to this file (blocked from the web by
 // mail-log/.htaccess). On a real server mail() delivers it and the file is only a copy.
 define('MAIL_LOG', __DIR__ . '/../mail-log/outbox.log');
@@ -121,6 +150,22 @@ function loadTemplate($templateFile, $variables = []) {
 	ob_start();
 	include __DIR__ . '/../templates/' . $templateFile;
 	return ob_get_clean();
+}
+
+// The page shown when a database query fails. The visitor only gets a short message (HTTP 500); the real
+// error goes to the server log. The details are shown on the page only in development (APP_ENV).
+// Source: OWASP (no date) Error Handling Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+//         PHP Group (no date) error_log, PHP Manual. https://www.php.net/manual/en/function.error-log.php
+function databaseErrorPage($e) {
+	error_log('PawsHome database error: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+	if (!headers_sent()) {
+		http_response_code(500);
+	}
+	$message = 'Sorry, something went wrong on our side. Please try again in a few minutes.';
+	if (APP_ENV === 'development') {
+		$message .= ' (Development only - database error: ' . $e->getMessage() . ')';
+	}
+	return loadTemplate('error.html.php', ['message' => $message]);
 }
 
 // Source: PHP Group (no date) isset, is_array and trim, PHP Manual. Written for this project to stop "?id[]=1" errors.

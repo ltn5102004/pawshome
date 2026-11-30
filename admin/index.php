@@ -16,7 +16,7 @@ try {
 	$output = loadTemplate('admin/dashboard.html.php', ['data' => dashboardData($pdo)]);
 } catch (PDOException $e) {
 	$title = 'An error has occurred';
-	$output = loadTemplate('error.html.php', ['message' => 'Database error: ' . $e->getMessage()]);
+	$output = databaseErrorPage($e);
 }
 
 include '../templates/admin_layout.html.php';

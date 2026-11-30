@@ -43,7 +43,7 @@ try {
 	$output = loadTemplate('adopterprofile.html.php', ['profile' => $profile, 'errors' => $errors, 'back' => $back]);
 } catch (PDOException $e) {
 	$title = 'An error has occurred';
-	$output = loadTemplate('error.html.php', ['message' => 'Database error: ' . $e->getMessage()]);
+	$output = databaseErrorPage($e);
 }
 
 include 'templates/layout.html.php';
