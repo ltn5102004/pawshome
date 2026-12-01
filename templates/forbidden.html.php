@@ -1,10 +1,6 @@
 <?php
 // Page shown with HTTP 403 when a form arrives without a valid CSRF token (used by requireCsrfToken() in includes/Functions.php).
 // It is a small stand-alone page, so it works from the public pages and from admin/ (where $base is '../').
-// Source:
-//   - OWASP (no date) Cross-Site Request Forgery Prevention Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-//   - MDN Web Docs (no date) 403 Forbidden. https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403
-//   - PHP Group (no date) htmlspecialchars, PHP Manual (via html() in includes/Functions.php). https://www.php.net/manual/en/function.htmlspecialchars.php
 ?>
 <!DOCTYPE html>
 <html lang="en">

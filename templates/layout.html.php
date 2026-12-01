@@ -1,12 +1,3 @@
-<?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system (layout.html.php)
-//   - MDN Web Docs (no date) Document and website structure. https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/Document_and_website_structure
-//   - WebAIM (no date) Skip Navigation Links. https://webaim.org/techniques/skipnav/
-//   - W3C WAI (no date) ARIA Authoring Practices Guide - Disclosure (Show/Hide) Pattern (menu button, aria-expanded). https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
-//   - MDN Web Docs (no date) aria-current. https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-current
-//   - PHP Group (no date) htmlspecialchars, PHP Manual (via html() in includes/Functions.php). https://www.php.net/manual/en/function.htmlspecialchars.php
-?>
 <?php $flash = getFlash(); $page = basename($_SERVER['SCRIPT_NAME']); ?>
 <!DOCTYPE html>
 <html lang="en">

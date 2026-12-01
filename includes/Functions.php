@@ -4,17 +4,13 @@
 ##SERVER SETTINGS AND DEPLOYMENT##
 // Server-specific settings (database login, site address, development / production) live in config.php,
 // which is not in GitHub. A fresh copy of the repository falls back to config.example.php.
-// Source: PHP Group (no date) require_once, PHP Manual. https://www.php.net/manual/en/function.require-once.php
 require_once is_file(__DIR__ . '/config.php') ? __DIR__ . '/config.php' : __DIR__ . '/config.example.php';
 
 // Production: never show PHP errors to visitors (they reveal file paths and code), only write them to the log.
-// Source: PHP Group (no date) Runtime configuration - display_errors, log_errors. https://www.php.net/manual/en/errorfunc.configuration.php
-//         OWASP (no date) Error Handling Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
 ini_set('display_errors', APP_ENV === 'development' ? '1' : '0');
 ini_set('log_errors', '1');
 
 // On a live server with HTTPS, send every plain http:// request to the https:// address (301 = moved permanently)
-// Source: PHP Group (no date) header, PHP Manual. https://www.php.net/manual/en/function.header.php
 if (FORCE_HTTPS && empty($_SERVER['HTTPS']) && PHP_SAPI !== 'cli') {
 	header('Location: https://' . parse_url(SITE_URL, PHP_URL_HOST) . $_SERVER['REQUEST_URI'], true, 301);
 	exit;
@@ -25,7 +21,6 @@ if (FORCE_HTTPS && empty($_SERVER['HTTPS']) && PHP_SAPI !== 'cli') {
 //   SAMEORIGIN     - other websites cannot show PawsHome inside a frame (clickjacking)
 //   Referrer-Policy - other sites only see our domain, never a full address with a reset token in it
 //   HSTS           - only on HTTPS: the browser keeps using https for one year
-// Source: OWASP (no date) HTTP Security Response Headers Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html
 if (!headers_sent()) {
 	header('X-Content-Type-Options: nosniff');
 	header('X-Frame-Options: SAMEORIGIN');
@@ -35,13 +30,10 @@ if (!headers_sent()) {
 	}
 }
 
-// Source: PHP Group (no date) session_status and session_start, PHP Manual. https://www.php.net/manual/en/function.session-status.php
 // Start the session once so we can remember who is logged in
 // The session cookie is HttpOnly (JavaScript cannot read it, so an XSS bug cannot steal the login) and SameSite=Lax
 // (the browser does not send it with requests started by other websites, which helps against CSRF).
 // "secure" is added automatically when the site is opened with https.
-// Source: PHP Group (no date) session_set_cookie_params, PHP Manual. https://www.php.net/manual/en/function.session-set-cookie-params.php
-//         OWASP (no date) Session Management Cheat Sheet - cookie attributes. https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
 if (session_status() === PHP_SESSION_NONE) {
 	session_set_cookie_params([
 		'httponly' => true,
@@ -53,7 +45,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
 // Use the local time zone for every date and time the site saves. PHP's default on this machine was
 // Europe/Berlin, 6 hours behind the computer's clock, so saved times looked wrong.
-// Source: PHP Group (no date) date_default_timezone_set, PHP Manual. https://www.php.net/manual/en/function.date-default-timezone-set.php
 date_default_timezone_set('Asia/Ho_Chi_Minh');
 
 // ADMIN_EMAIL and SITE_URL are set in includes/config.php (see config.example.php)
@@ -64,8 +55,6 @@ define('UPLOAD_DIR', __DIR__ . '/../images/pets/');
 define('MAIL_LOG', __DIR__ . '/../mail-log/outbox.log');
 
 ##OUTGOING EMAIL - one helper for every email the site sends##
-// Source: PHP Group (no date) mail, PHP Manual. https://www.php.net/manual/en/function.mail.php
-//         PHP Group (no date) file_put_contents (FILE_APPEND, LOCK_EX), PHP Manual. https://www.php.net/manual/en/function.file-put-contents.php
 function sendEmail($to, $subject, $body) {
 	// line breaks in the subject would let someone add extra mail headers (header injection)
 	$subject = 'PawsHome: ' . str_replace(["\r", "\n"], ' ', $subject);
@@ -76,8 +65,6 @@ function sendEmail($to, $subject, $body) {
 	return $sent;
 }
 
-// Source: OWASP (no date) Cross-Site Request Forgery Prevention Cheat Sheet (synchronizer token pattern);
-//         PHP Group (no date) random_bytes, bin2hex and hash_equals, PHP Manual.
 ##SECURITY & CSRF PROTECTION##
 
 // Generates or returns the existing CSRF token for the session
@@ -103,8 +90,6 @@ function verifyCsrfToken($token = null) {
 // Fix for DEF-01 (found by test SEC-06, 22 Nov 2026): this used to call http_response_code(403) and then redirect(),
 // but header('Location: ...') changes the status to 302, so the 403 was never sent. Now a small 403 page is shown
 // with a link back to the form; the back link only allows our own pages (safeBackUrl), never the Referer of another site.
-// Source: PHP Group (no date) header - "the Location header ... returns a REDIRECT (302) status code". https://www.php.net/manual/en/function.header.php
-//         OWASP (no date) Cross-Site Request Forgery Prevention Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
 function requireCsrfToken($redirectBack = null) {
 	if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		if (!verifyCsrfToken()) {
@@ -118,8 +103,6 @@ function requireCsrfToken($redirectBack = null) {
 }
 
 ##JSON RESPONSES - for the small requests made by JavaScript (fetch)##
-// Source: PHP Group (no date) json_encode and http_response_code, PHP Manual. https://www.php.net/manual/en/function.json-encode.php
-//         MDN Web Docs (no date) Accept header. https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept
 
 // True when the browser asked for JSON (js/main.js sends "Accept: application/json").
 // A normal form post asks for HTML, so it keeps working when JavaScript is switched off.
@@ -137,13 +120,11 @@ function jsonResponse($data, $status = 200) {
 
 ##OUTPUT##
 
-// Source: Butler and Yank (2017) PHP & MySQL: Novice to Ninja; PHP Group (no date) htmlspecialchars, PHP Manual.
 // Escape text before printing it in HTML (stops XSS)
 function html($text) {
 	return htmlspecialchars($text ?? '', ENT_QUOTES, 'UTF-8');
 }
 
-// Source: adapted from the COMP1841 lab controller/template structure and Butler and Yank (2017) (output buffering with ob_start).
 // Include a template and return its HTML as a string (replaces the ob_start / ob_get_clean lines in each controller)
 function loadTemplate($templateFile, $variables = []) {
 	extract($variables);
@@ -154,8 +135,6 @@ function loadTemplate($templateFile, $variables = []) {
 
 // The page shown when a database query fails. The visitor only gets a short message (HTTP 500); the real
 // error goes to the server log. The details are shown on the page only in development (APP_ENV).
-// Source: OWASP (no date) Error Handling Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
-//         PHP Group (no date) error_log, PHP Manual. https://www.php.net/manual/en/function.error-log.php
 function databaseErrorPage($e) {
 	error_log('PawsHome database error: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
 	if (!headers_sent()) {
@@ -168,7 +147,6 @@ function databaseErrorPage($e) {
 	return loadTemplate('error.html.php', ['message' => $message]);
 }
 
-// Source: PHP Group (no date) isset, is_array and trim, PHP Manual. Written for this project to stop "?id[]=1" errors.
 ##INPUT##
 
 // Read one text value from $_GET or $_POST, e.g. getValue($_GET, 'id', 0)
@@ -190,8 +168,6 @@ function getValues($source, $keys) {
 	return $values;
 }
 
-// Source: MySQL (no date) SELECT Statement - LIMIT and OFFSET, MySQL 8.0 Reference Manual;
-//         PHP Group (no date) ceil, http_build_query and $_SERVER, PHP Manual.
 ##PAGINATION - generic, works for any list##
 
 // Works out which page to show. Returns the numbers needed for LIMIT / OFFSET and for the page links.
@@ -226,8 +202,6 @@ function currentPage() {
 	return $page;
 }
 
-// Source: OWASP (no date) Unvalidated Redirects and Forwards Cheat Sheet (allow-list of local pages);
-//         PHP Group (no date) preg_match, PHP Manual.
 // Only allow redirects to pages on this site (e.g. "pets.php?page=2"), never to another website
 function safeBackUrl($url, $default = 'index.php') {
 	if (preg_match('/^[a-z]+\.php(\?[A-Za-z0-9_=&%+.\-\[\]]*)?$/', $url)) {
@@ -236,7 +210,6 @@ function safeBackUrl($url, $default = 'index.php') {
 	return $default;
 }
 
-// Source: PHP Group (no date) filemtime, PHP Manual (cache busting with a version query string).
 // Adds the file's last-modified time to a CSS / JS link (style.css?v=1762160000)
 // so the browser downloads the new version after every change instead of using an old cached copy
 function asset($path, $base = '') {
@@ -245,12 +218,10 @@ function asset($path, $base = '') {
 	return $base . $path . '?v=' . $version;
 }
 
-// Source: PHP Group (no date) date and strtotime, PHP Manual. https://www.php.net/manual/en/function.date.php
 function formatDate($date) {
 	return date('j M Y', strtotime($date));
 }
 
-// Source: PHP Group (no date) file_exists, PHP Manual. https://www.php.net/manual/en/function.file-exists.php
 // Path to a pet image, or the placeholder if the pet has none
 function imagePath($image, $base = '') {
 	if ($image != '' && file_exists(UPLOAD_DIR . $image)) {
@@ -259,17 +230,13 @@ function imagePath($image, $base = '') {
 	return $base . 'images/no-image.svg';
 }
 
-// Source: PHP Group (no date) header() - "Location" header followed by exit, PHP Manual. https://www.php.net/manual/en/function.header.php
 function redirect($url) {
 	header('Location: ' . $url);
 	exit();
 }
 
-// Source: PHP Group (no date) Sessions ($_SESSION), PHP Manual.
 // Ends the login completely and starts a fresh empty session (only used to show one message on the next page).
 // Used by logout.php and when a member deletes their own account.
-// Source: adapted from PHP Group (no date) session_destroy - Example #1 "Destroying a session with $_SESSION", PHP Manual.
-//         https://www.php.net/manual/en/function.session-destroy.php
 function logOut() {
 	// 1. Unset all of the session variables
 	$_SESSION = [];
@@ -299,15 +266,11 @@ function getFlash() {
 	return null;
 }
 
-// Source: PHP Group (no date) session_start and session_regenerate_id, PHP Manual; COMP1841 lab materials (login week).
 ##LOGIN AND PERMISSIONS##
 
 // The logged in user, read from the DATABASE on every page (once per request).
 // Only the user id is kept in the session. If the role were saved in the session as well, an admin who is
 // demoted (or a deleted user) would keep their old rights until they log out.
-// Source: OWASP (no date) Session Management Cheat Sheet - keep only an identifier in the session and
-//         check authorisation on the server for every request. https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-//         PHP Group (no date) static variables and global keyword, PHP Manual. https://www.php.net/manual/en/language.variables.scope.php
 function currentUser() {
 	static $user = false;   // false = not looked up yet, null = nobody logged in
 	if ($user !== false) {
@@ -373,7 +336,6 @@ function requireAdmin($loginPage = '../login.php') {
 	}
 }
 
-// Source: own permission check using the session (COMP1841 lab materials, login week).
 // Which approval a listing gets when it is saved.
 //  - A NEW listing by an admin is approved straight away.
 //  - An admin who EDITS a listing keeps the decision it already has (fixing a typo must not approve it).
@@ -437,7 +399,6 @@ function canManagePet($pet) {
 		|| (isShelterStaff() && !empty($pet['shelterid']) && $pet['shelterid'] == currentShelterId());
 }
 
-// Source: PHP Group (no date) filter_var with FILTER_VALIDATE_INT / FILTER_VALIDATE_EMAIL, PHP Manual.
 ##VALIDATION##
 
 // Server side validation for the add / edit pet form - returns a list of error messages
@@ -512,7 +473,6 @@ function reviewLabel($approval) {
 ##ICONS for the admin area##
 // Small line icons (24 x 24) drawn for this project with basic SVG shapes. aria-hidden: the text next to the
 // icon already says what it means, so screen readers should skip the picture.
-// Source: MDN Web Docs (no date) SVG: Paths and basic shapes. https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths
 function icon($name) {
 	$shapes = [
 		'dashboard' => '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
@@ -565,7 +525,6 @@ function roleInfo($role) {
 }
 
 // First letters of the name for the round "avatar" in the banner (mb_ functions keep Vietnamese letters whole)
-// Source: PHP Group (no date) mb_substr and mb_strtoupper, PHP Manual. https://www.php.net/manual/en/function.mb-substr.php
 function initials($name) {
 	$parts = preg_split('/\s+/', trim($name));
 	$letters = mb_substr($parts[0] ?? '', 0, 1) . (count($parts) > 1 ? mb_substr(end($parts), 0, 1) : '');
@@ -582,8 +541,6 @@ function listedByLabel($pet) {
 }
 
 ##PET DETAILS - lists used by the forms, the filters and the validation##
-// Source: PHP Group (no date) in_array, array_merge and array_keys, PHP Manual. https://www.php.net/manual/en/function.in-array.php
-//         Tick boxes are only sent when ticked: MDN Web Docs (no date) <input type="checkbox">. https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 // Keeping each list in one function means the form, the filter and the check can never disagree.
 
 // The status a person may choose in the add / edit form.
@@ -592,8 +549,6 @@ function listedByLabel($pet) {
 //   - Reserved is only set by the system when an adoption request is approved (see moveRequest), so it is
 //     only offered while the pet already is Reserved
 //   - when editing, the owner can mark the pet Adopted (it has gone to its new home) or Available again
-// Source: own design based on the adoption stages in requestStages(); in_array() - PHP Group (no date) PHP Manual.
-//         https://www.php.net/manual/en/function.in-array.php
 function allowedPetStatuses($saved = null) {
 	if ($saved === null) {
 		return ['Available'];
@@ -661,7 +616,6 @@ function isPrivateRehoming($pet) {
 }
 
 ##ADOPTION REQUEST STAGES##
-// Source: stages designed for this project, based on the rehoming process described by RSPCA (no date) Find a pet. https://www.rspca.org.uk/findapet
 
 // The order matters: it is used to draw the progress tracker
 function requestStages() {
@@ -672,8 +626,6 @@ function requestStages() {
 // A request goes New -> Interviewing -> Approved. It can be rejected at any point, and a decision can be undone.
 // Only these moves are offered AND accepted by the server, so nobody can skip the interview or
 // jump to a stage by editing the form.
-// Source: finite state machine / allowed transitions table - Wikipedia contributors (no date) Finite-state machine.
-//         https://en.wikipedia.org/wiki/Finite-state_machine
 function requestActions($status) {
 	$moves = [
 		'New'          => ['Interviewing' => 'Start interview', 'Rejected' => 'Reject'],
@@ -685,8 +637,6 @@ function requestActions($status) {
 }
 
 ##WHO HANDLES ADOPTION REQUESTS##
-// Source: own design - the person who can vouch for the pet decides (see handlerWhere in DatabaseFunctions.php).
-//         Role-based access control: OWASP (no date) Authorization Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
 
 // Needs a row from requestSelect(). Admins can handle everything; otherwise only the owner of a private
 // rehoming pet, or the staff of the pet's shelter.
@@ -713,8 +663,28 @@ function handlerLabel($request) {
 		: 'Admin (' . $request['petsheltername'] . ' has no staff yet)';
 }
 
+##SHELTER DETAILS##
+// One check for the shelter form, used by the admin page (admin/shelters.php) and by the shelter staff
+// page (myshelter.php), so both always accept the same values. Staff cannot change the name, so it is
+// only checked when $withName is true.
+function validateShelter($shelter, $withName = true) {
+	$errors = [];
+	if ($withName && ($shelter['name'] == '' || strlen($shelter['name']) > 100)) {
+		$errors[] = 'Please enter the shelter name (up to 100 characters).';
+	}
+	if ($shelter['city'] == '' || strlen($shelter['city']) > 100) {
+		$errors[] = 'Please enter the city.';
+	}
+	if (!filter_var($shelter['email'], FILTER_VALIDATE_EMAIL)) {
+		$errors[] = 'Please enter a valid email address.';
+	}
+	if (!preg_match('/^[0-9 +()-]{6,30}$/', $shelter['phone'])) {
+		$errors[] = 'Please enter a valid phone number.';
+	}
+	return $errors;
+}
+
 ##ADOPTER PROFILE##
-// Source: PHP Group (no date) in_array and strlen, PHP Manual (server side validation of the select / radio values).
 
 function homeTypes() {
 	return ['House with garden', 'House without garden', 'Flat / apartment'];
@@ -746,7 +716,6 @@ function validateAdopterProfile($profile) {
 	return $errors;
 }
 
-// Source: PHP Group (no date) preg_match and strlen, PHP Manual. Passwords are stored with password_hash (PHP Group, no date).
 // Password rules shared by the register and change password forms
 function validatePassword($password, $confirm) {
 	$errors = [];
@@ -759,7 +728,7 @@ function validatePassword($password, $confirm) {
 	return $errors;
 }
 
-##IMAGE UPLOAD - adapted from W3Schools (2024) PHP File Upload##
+##IMAGE UPLOAD##
 
 // Returns ['filename' => new file name or null, 'error' => message or null]
 function uploadImage($file) {
@@ -795,7 +764,6 @@ function uploadImage($file) {
 	return ['filename' => $newName, 'error' => null];
 }
 
-// Source: PHP Group (no date) unlink and basename, PHP Manual. https://www.php.net/manual/en/function.unlink.php
 // Remove an image file from the server when its pet is deleted or the image is replaced
 function deleteImage($filename) {
 	if ($filename != '') {

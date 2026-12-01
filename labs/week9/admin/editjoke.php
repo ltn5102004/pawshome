@@ -3,10 +3,10 @@ include '../includes/DatabaseConnection.php';
 include '../includes/DatabaseFunctions.php';
 try{
     if(isset($_POST['joketext'])){
-        updateJoke($pdo, $_POST['jokeid'], $_POST['joketext']);
+        updateJoke($connection, $_POST['jokeid'], $_POST['joketext']);
         header('location: jokes.php');
     }else{
-        $joke = getJoke($pdo, $_GET['id']);
+        $joke = getJoke($connection, $_GET['id']);
         $title = 'Edit joke';
 
         ob_start();

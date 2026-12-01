@@ -1,7 +1,4 @@
 <?php
-// Source:
-//   - W3C (2023) Accessible Rich Internet Applications (WAI-ARIA) 1.2 - aria-current="step". https://www.w3.org/TR/wai-aria-1.2/
-//   - MDN Web Docs (no date) <ol>: The Ordered List element. https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ol
 // Progress tracker for one adoption request. Needs $request (a row from requestSelect()).
 // The bar only shows what has REALLY happened, using the days saved by moveRequest():
 //   New          request sent, waiting for a reply

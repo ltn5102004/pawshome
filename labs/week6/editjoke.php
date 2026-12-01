@@ -1,19 +1,18 @@
 <?php
 include 'includes/DatabaseConnection.php';
+try{
+    if(isset($_POST['joketext'])){
 
-try {
-    if (isset($_POST['joketext'])) {
-        // Slide 7-8 (part 2): update existing joke
         $sql = 'UPDATE joke SET joketext = :joketext WHERE id = :id';
-        $stmt = $pdo->prepare($sql);
+        $stmt = $connection->prepare($sql);
         $stmt->bindValue(':joketext', $_POST['joketext']);
         $stmt->bindValue(':id', $_POST['jokeid']);
         $stmt->execute();
-        header('location: jokes.php');
+        header('Location: jokes.php');
+        exit;
     } else {
-        // Slide 9 (part 2): select single joke record by primary key from URL
-        $sql = 'SELECT * FROM joke WHERE id = :id';
-        $stmt = $pdo->prepare($sql);
+        $sql = 'SELECT id, joketext FROM joke WHERE id = :id';
+        $stmt = $connection->prepare($sql);
         $stmt->bindValue(':id', $_GET['id']);
         $stmt->execute();
         $joke = $stmt->fetch();
@@ -23,8 +22,10 @@ try {
         include 'templates/editjoke.html.php';
         $output = ob_get_clean();
     }
-} catch (PDOException $e) {
-    $title = 'An error has occurred';
+}
+
+catch (PDOException $e) {
+    $title = 'error has occurred';
     $output = 'Error editing joke: ' . $e->getMessage();
 }
 

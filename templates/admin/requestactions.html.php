@@ -1,7 +1,4 @@
 <?php
-// Source:
-//   - OWASP (no date) Cross-Site Request Forgery Prevention Cheat Sheet (hidden token field). https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-//   - MDN Web Docs (no date) Window.confirm() - used through data-confirm in js/main.js. https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm
 // The buttons of one row in admin/requests.php. Needs $request (a row from requestSelect()).
 // Its own template because the same HTML is used when the page loads AND when js/main.js swaps it in
 // after a stage button was pressed.

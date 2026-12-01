@@ -1,10 +1,4 @@
 <?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint
-//   - PHP Group (no date) PDO - Exceptions and errors (try / catch PDOException), PHP Manual. https://www.php.net/manual/en/pdo.error-handling.php
-//   - Generic insert() / update() / delete() adapted from Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint
-//   - Foreign key error caught as PDOException: MySQL (no date) FOREIGN KEY Constraints, MySQL 8.0 Reference Manual. https://dev.mysql.com/doc/refman/8.0/en/create-table-foreign-keys.html
 include '../includes/Functions.php';
 requireAdmin();
 
@@ -41,18 +35,8 @@ try {
 			$shelter[$key] = getValue($_POST['shelter'], $key);
 		}
 
-		if ($shelter['name'] == '' || strlen($shelter['name']) > 100) {
-			$errors[] = 'Please enter the shelter name (up to 100 characters).';
-		}
-		if ($shelter['city'] == '' || strlen($shelter['city']) > 100) {
-			$errors[] = 'Please enter the city.';
-		}
-		if (!filter_var($shelter['email'], FILTER_VALIDATE_EMAIL)) {
-			$errors[] = 'Please enter a valid email address.';
-		}
-		if (!preg_match('/^[0-9 +()-]{6,30}$/', $shelter['phone'])) {
-			$errors[] = 'Please enter a valid phone number.';
-		}
+		// same check as the shelter staff page (validateShelter() in includes/Functions.php)
+		$errors = validateShelter($shelter);
 
 		if (empty($errors)) {
 			$fields = [

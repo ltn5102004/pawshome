@@ -1,10 +1,3 @@
-<?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - MDN Web Docs (no date) Your first form / The label element. https://developer.mozilla.org/en-US/docs/Learn/Forms/Your_first_form
-//   - MDN Web Docs (no date) ARIA: search role and status role. https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/search_role
-//   - PHP Group (no date) htmlspecialchars, PHP Manual (via html() in includes/Functions.php). https://www.php.net/manual/en/function.htmlspecialchars.php
-?>
 <div class="section-head">
 	<h1>Find a pet</h1>
 	<a class="btn" href="addpet.php">+ Rehome a pet</a>
@@ -63,7 +56,6 @@
 		}
 	}
 	?>
-	<?php // Source: MDN Web Docs (no date) <details>: The Details disclosure element. https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details ?>
 	<details class="more-filters" <?=$moreOpen ? 'open' : ''?>>
 		<summary>More filters</summary>
 		<div class="more-filters-grid">

@@ -1,9 +1,4 @@
 /*M!999999\- enable the sandbox mode */ 
--- MariaDB dump 10.19  Distrib 10.11.19-MariaDB, for osx10.20 (arm64)
---
--- Host: localhost    Database: mrnam
--- ------------------------------------------------------
--- Server version	10.11.19-MariaDB
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -16,17 +11,9 @@
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
---
--- Current Database: `mrnam`
---
-
 CREATE DATABASE /*!32312 IF NOT EXISTS*/ `mrnam` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci */;
 
 USE `mrnam`;
-
---
--- Table structure for table `author`
---
 
 DROP TABLE IF EXISTS `author`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -41,10 +28,6 @@ CREATE TABLE `author` (
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `author`
---
-
 LOCK TABLES `author` WRITE;
 /*!40000 ALTER TABLE `author` DISABLE KEYS */;
 INSERT INTO `author` VALUES
@@ -53,10 +36,6 @@ INSERT INTO `author` VALUES
 (3,'Le Ngan','lengan@example.com','$2y$10$ChPe98YbLP6b7EvwZynwEeyWOhqMLn6np7IT8RHksGZG2Jos7nhqi');
 /*!40000 ALTER TABLE `author` ENABLE KEYS */;
 UNLOCK TABLES;
-
---
--- Table structure for table `category`
---
 
 DROP TABLE IF EXISTS `category`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -68,10 +47,6 @@ CREATE TABLE `category` (
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `category`
---
-
 LOCK TABLES `category` WRITE;
 /*!40000 ALTER TABLE `category` DISABLE KEYS */;
 INSERT INTO `category` VALUES
@@ -81,10 +56,6 @@ INSERT INTO `category` VALUES
 (4,'Lightbulb joke');
 /*!40000 ALTER TABLE `category` ENABLE KEYS */;
 UNLOCK TABLES;
-
---
--- Table structure for table `joke`
---
 
 DROP TABLE IF EXISTS `joke`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -104,10 +75,6 @@ CREATE TABLE `joke` (
 ) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `joke`
---
-
 LOCK TABLES `joke` WRITE;
 /*!40000 ALTER TABLE `joke` DISABLE KEYS */;
 INSERT INTO `joke` VALUES
@@ -118,10 +85,6 @@ INSERT INTO `joke` VALUES
 (10,'t55t4gr','2026-10-27',2,1,NULL);
 /*!40000 ALTER TABLE `joke` ENABLE KEYS */;
 UNLOCK TABLES;
-
---
--- Table structure for table `joke_pic`
---
 
 DROP TABLE IF EXISTS `joke_pic`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -134,10 +97,6 @@ CREATE TABLE `joke_pic` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `joke_pic`
---
 
 LOCK TABLES `joke_pic` WRITE;
 /*!40000 ALTER TABLE `joke_pic` DISABLE KEYS */;
@@ -157,4 +116,3 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-29 18:47:02

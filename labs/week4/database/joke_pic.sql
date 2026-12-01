@@ -1,5 +1,3 @@
--- Week 4 task 3: a joke table with an image column (Displaying Images, slide 8)
--- Run in phpMyAdmin on the mrnam database
 CREATE TABLE IF NOT EXISTS `joke_pic` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `joketext` TEXT NOT NULL,

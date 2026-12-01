@@ -1,11 +1,4 @@
 <?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint
-//   - PHP Group (no date) PDO - Exceptions and errors (try / catch PDOException), PHP Manual. https://www.php.net/manual/en/pdo.error-handling.php
-//   - Sending the email adapted from PHP Group (no date) mail() - Example #2 Sending mail with extra headers, PHP Manual. https://www.php.net/manual/en/function.mail.php
-//   - PHP Group (no date) filter_var with FILTER_VALIDATE_EMAIL, PHP Manual. https://www.php.net/manual/en/filter.examples.validation.php
-//   - Header injection check: OWASP (no date) Input Validation Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
 include 'includes/Functions.php';
 
 try {

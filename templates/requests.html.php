@@ -1,12 +1,4 @@
 <?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - OWASP (no date) Cross-Site Request Forgery Prevention Cheat Sheet (hidden token field). https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-//   - MDN Web Docs (no date) <a>: mailto: links. https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
-//   - PHP Group (no date) htmlspecialchars, PHP Manual (via html() in includes/Functions.php). https://www.php.net/manual/en/function.htmlspecialchars.php
-//   - MDN Web Docs (no date) aria-pressed (filter buttons). https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed
-?>
-<?php
 $role = isShelterStaff() ? 'staff' : 'owner';
 // How many requests are in each stage, for the filter buttons
 $stageCounts = array_count_values(array_column($requests, 'status'));

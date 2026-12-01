@@ -1,11 +1,4 @@
 <?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint
-//   - PHP Group (no date) PDO - Exceptions and errors (try / catch PDOException), PHP Manual. https://www.php.net/manual/en/pdo.error-handling.php
-//   - Generic insert() adapted from Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint
-//   - Image upload adapted from W3Schools (no date) PHP File Upload. https://www.w3schools.com/php/php_file_upload.asp
-//   - PHP Group (no date) header() - redirect with Location then exit, PHP Manual. https://www.php.net/manual/en/function.header.php
 include 'includes/Functions.php';
 // Only members can add pets
 requireLogin();

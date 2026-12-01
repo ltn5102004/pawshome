@@ -1,10 +1,3 @@
-<?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - OWASP (no date) Cross-Site Request Forgery Prevention Cheat Sheet (hidden token field). https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-//   - MDN Web Docs (no date) The label element and Client-side form validation. https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation
-//   - PHP Group (no date) htmlspecialchars, PHP Manual (via html() in includes/Functions.php). https://www.php.net/manual/en/function.htmlspecialchars.php
-?>
 <header class="admin-head">
 	<div>
 		<h1>Review listings</h1>

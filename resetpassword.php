@@ -2,11 +2,6 @@
 // Choose a new password from the emailed link (controller) - LIM-03 fix, 22 Nov 2026.
 // The token is checked on the GET and again on the POST; after a successful reset every link of that user stops working.
 // Referrer-Policy: no-referrer stops the token in the address bar being sent to any other site.
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - OWASP (no date) Forgot Password Cheat Sheet (single use, expiry, Referrer-Policy). https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
-//   - PHP Group (no date) password_hash, PHP Manual. https://www.php.net/manual/en/function.password-hash.php
-//   - MDN Web Docs (no date) Referrer-Policy header. https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
 include 'includes/Functions.php';
 header('Referrer-Policy: no-referrer');
 

@@ -1,9 +1,4 @@
 <?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint
-//   - PHP Group (no date) PDO - Exceptions and errors (try / catch PDOException), PHP Manual. https://www.php.net/manual/en/pdo.error-handling.php
-//   - Generic update() / delete() adapted from Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint
 include '../includes/Functions.php';
 requireAdmin();
 
@@ -47,7 +42,6 @@ try {
 	$title = 'Manage users';
 	// Each user with the name of their shelter (LEFT JOIN: most users have none).
 	// Only the columns the page shows are read - never the password hash, so an admin cannot see it.
-	// Source: OWASP (no date) Password Storage Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
 	$users = query($pdo, 'SELECT user.id, user.name, user.email, user.role, user.shelterid, user.datejoined,
 		shelter.name AS sheltername FROM user
 		LEFT JOIN shelter ON shelter.id = user.shelterid ORDER BY user.name')->fetchAll();

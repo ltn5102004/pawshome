@@ -1,12 +1,6 @@
-<?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - MDN Web Docs (no date) <section> and <ol> elements. https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section
-//   - PHP Group (no date) htmlspecialchars, PHP Manual (via html() in includes/Functions.php). https://www.php.net/manual/en/function.htmlspecialchars.php
-?>
 <section class="hero">
 	<div class="hero-text">
-		<?php // "highlight" span: a lime marker behind the key words (styled in css/style.css, BOLD ACCENTS). Source: MDN Web Docs (no date) <span>. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span ?>
+		<?php // "highlight" span: a lime marker behind the key words (styled in css/style.css, BOLD ACCENTS). ?>
 		<h1>Every pet deserves a <span class="highlight">loving home</span></h1>
 		<p>PawsHome brings together rescue shelters and caring families. Browse animals waiting for adoption, or rehome a pet responsibly.</p>
 		<div class="hero-actions">

@@ -1,10 +1,4 @@
 <?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint
-//   - PHP Group (no date) PDO - Exceptions and errors (try / catch PDOException), PHP Manual. https://www.php.net/manual/en/pdo.error-handling.php
-//   - PHP Group (no date) password_hash, PHP Manual. https://www.php.net/manual/en/function.password-hash.php
-//   - PHP Group (no date) filter_var with FILTER_VALIDATE_EMAIL, PHP Manual. https://www.php.net/manual/en/filter.examples.validation.php
 include 'includes/Functions.php';
 
 // Someone who is already logged in does not need a second account

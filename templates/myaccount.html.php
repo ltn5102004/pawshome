@@ -1,11 +1,4 @@
 <?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - PHP Group (no date) Output Control - ob_start / ob_get_clean (each section is built first, then shown in the order that suits the user). https://www.php.net/manual/en/function.ob-start.php
-//   - MDN Web Docs (no date) CSS grid layout (tiles). https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
-//   - MDN Web Docs (no date) Window.confirm() - used through data-confirm in js/main.js. https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm
-//   - OWASP (no date) Cross-Site Request Forgery Prevention Cheat Sheet (hidden token field). https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-//   - PHP Group (no date) htmlspecialchars, PHP Manual (via html() in includes/Functions.php). https://www.php.net/manual/en/function.htmlspecialchars.php
 // Needs: $role, $incoming, $user, $profile, $favourites, $favouriteIds, $myPets, $shelterPets, $myRequests
 [$roleLabel, $roleText] = roleInfo($role);
 
@@ -110,7 +103,10 @@ if ($shelterPets !== null): ?>
 	<section class="account-section" id="shelter-pets" aria-labelledby="shelter-heading">
 		<div class="section-head">
 			<h2 id="shelter-heading">Pets at <?=html($user['sheltername'])?></h2>
-			<a class="btn" href="addpet.php"><?=icon('plus')?> Add a pet</a>
+			<span class="section-actions">
+				<a class="btn btn-outline" href="myshelter.php">Edit shelter details</a>
+				<a class="btn" href="addpet.php"><?=icon('plus')?> Add a pet</a>
+			</span>
 		</div>
 		<p class="meta">
 			<?php if ($user['shelterverified']): ?>

@@ -4,8 +4,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 	// Small message bubble used by the heart button and the request stage buttons: shows the text under
 	// the button and hides it again after 5 seconds. A second message restarts the 5 seconds.
-	// Source: MDN Web Docs (no date) window.setTimeout() and clearTimeout().
-	//         https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout
 	function showBubble(note, message, isError) {
 		note.textContent = message;
 		note.classList.toggle('error', isError);
@@ -16,7 +14,6 @@ document.addEventListener('DOMContentLoaded', function () {
 		}, 5000);
 	}
 
-	// Source: MDN Web Docs (no date) Element.classList and aria-expanded.
 	// 1. Mobile menu button
 	var toggle = document.querySelector('.nav-toggle');
 	var nav = document.getElementById('main-nav');
@@ -27,7 +24,6 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	}
 
-	// Source: MDN Web Docs (no date) Window.confirm() and Event.preventDefault().
 	// 2. Ask before deleting anything (forms with a data-confirm attribute)
 	// (one listener on the document, so forms that are replaced later by js code still ask)
 	document.addEventListener('submit', function (event) {
@@ -37,7 +33,6 @@ document.addEventListener('DOMContentLoaded', function () {
 		}
 	});
 
-	// Source: MDN Web Docs (no date) Client-side form validation (checkValidity, reportValidity).
 	// 3. Front-end validation: highlight invalid fields and focus the first one
 	document.querySelectorAll('form.form').forEach(function (form) {
 		form.addEventListener('submit', function (event) {
@@ -53,7 +48,6 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	});
 
-	// Source: MDN Web Docs (no date) HTMLTextAreaElement, input event and aria-live.
 	// 4. Character counter under long text boxes
 	document.querySelectorAll('textarea[data-counter]').forEach(function (box) {
 		var counter = document.createElement('p');
@@ -67,7 +61,6 @@ document.addEventListener('DOMContentLoaded', function () {
 		update();
 	});
 
-	// Source: MDN Web Docs (no date) URL.createObjectURL() and setCustomValidity().
 	// 5. Preview the chosen photo and check its size before uploading
 	var fileInput = document.getElementById('image');
 	var preview = document.getElementById('image-preview');
@@ -90,8 +83,6 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	}
 
-	// Source: adapted from W3Schools (no date) How To - Scroll Back To Top Button;
-	//         MDN Web Docs (no date) Window.scrollTo(), Window.matchMedia() and prefers-reduced-motion.
 	// 6. Round "back to top" button: show it as soon as the page is scrolled down a little
 	var toTop = document.getElementById('to-top');
 	if (toTop) {
@@ -111,9 +102,6 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	}
 
-	// Source: MDN Web Docs (no date) Using the Fetch API; FormData; Element.closest(); window.setTimeout().
-	//         https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
-	//         https://developer.mozilla.org/en-US/docs/Web/API/FormData
 	// 7. Heart button: save / remove a favourite WITHOUT reloading the page. A short message appears under
 	//    the button and fades away after 5 seconds. Without JavaScript the form still works as a normal post.
 	document.querySelectorAll('.favourite-form').forEach(function (form) {
@@ -168,8 +156,6 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	});
 
-	// Source: MDN Web Docs (no date) SubmitEvent.submitter; Event delegation; Element.closest().
-	//         https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/submitter
 	// 8. Request stage buttons (requests.php and admin/requests.php): change the stage WITHOUT reloading the page.
 	//    The server answers with the new HTML for the parts that changed, and the message appears under the
 	//    buttons for 5 seconds. One listener on the document, because these forms are replaced after each press.
@@ -193,7 +179,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 		// NOTE: form.getAttribute('action') and not form.action. These forms have a button called "action", and
 		// a form control with that name replaces the form.action property (it would give the button, not the address).
-		// Source: MDN Web Docs (no date) HTMLFormElement - named controls hide form properties. https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement
 		fetch(form.getAttribute('action'), {
 			method: 'POST',
 			body: data,
@@ -213,7 +198,6 @@ document.addEventListener('DOMContentLoaded', function () {
 				}
 				showBubble(note, result.message, !result.ok);
 				// tell other parts of the page (the stage filter) that a request changed
-				// Source: MDN Web Docs (no date) CustomEvent. https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/CustomEvent
 				document.dispatchEvent(new CustomEvent('requestmoved'));
 			})
 			.catch(function () {
@@ -225,8 +209,6 @@ document.addEventListener('DOMContentLoaded', function () {
 			});
 	});
 
-	// Source: MDN Web Docs (no date) HTMLElement.hidden; String.prototype.includes(); <input type="search">.
-	//         https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/hidden
 	// 9. Admin tables: "search this list" box. Hides the rows that do not contain what was typed.
 	//    The box is hidden in the HTML and only shown here, so without JavaScript nobody sees a box that does nothing.
 	document.querySelectorAll('.table-filter[data-filter-for]').forEach(function (box) {
@@ -252,8 +234,6 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	});
 
-	// Source: MDN Web Docs (no date) aria-pressed; HTMLElement.hidden; Element.closest().
-	//         https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed
 	// 10. requests.php: buttons that show only the requests in one stage, with a count on each button.
 	//     The stage is read from data-stage inside each card, so it is still right after a card was swapped by fetch.
 	var stageFilter = document.querySelector('.stage-filter');
@@ -297,7 +277,6 @@ document.addEventListener('DOMContentLoaded', function () {
 		applyStage();
 	}
 
-	// Source: MDN Web Docs (no date) HTMLElement.focus() and tabindex.
 	// 11. Move keyboard focus to the error box so screen readers announce it
 	var errors = document.getElementById('form-errors');
 	if (errors) {

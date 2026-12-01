@@ -1,8 +1,3 @@
-<?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - MDN Web Docs (no date) HTML attribute: autocomplete (new-password) and aria-describedby. https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete
-?>
 <section class="panel narrow small">
 	<h1>Choose a new password</h1>
 

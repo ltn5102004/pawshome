@@ -6,9 +6,9 @@ try{
     $sql = 'SELECT joke.id, joketext, jokedate, name, email, categoryName FROM joke
     LEFT JOIN author ON joke.authorid = author.id
     INNER JOIN category ON joke.categoryid = category.id';
-    $jokes = $pdo->query($sql);
+    $jokes = $connection->query($sql);
     $title = 'Joke list';
-    $totalJokes = totalJokes($pdo);
+    $totalJokes = totalJokes($connection);
 
     ob_start();
     include 'templates/jokes.html.php';

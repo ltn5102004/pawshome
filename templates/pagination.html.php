@@ -1,4 +1,3 @@
-<?php // Source: adapted from W3Schools (no date) How To - CSS Pagination; MDN Web Docs (no date) aria-current and rel="next" / rel="prev". ?>
 <?php // Reusable page links. Needs $pagination from paginate(). Nothing is shown when there is only one page. ?>
 <?php if ($pagination['pages'] > 1): ?>
 	<nav class="pagination" aria-label="Pages">

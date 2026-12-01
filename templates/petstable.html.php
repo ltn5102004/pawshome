@@ -1,8 +1,4 @@
 <?php
-// Source:
-//   - Coyier, C. (2011) Responsive Data Tables, CSS-Tricks (data-label: each cell keeps its heading on phones). https://css-tricks.com/responsive-data-tables/
-//   - MDN Web Docs (no date) HTML table accessibility (caption, scope). https://developer.mozilla.org/en-US/docs/Learn/HTML/Tables/Advanced
-//   - OWASP (no date) Cross-Site Request Forgery Prevention Cheat Sheet (hidden token field). https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
 // Table of pets with edit / delete buttons. Needs $petList (rows from petSelect) and $tableCaption.
 ?>
 	<div class="table-wrap">

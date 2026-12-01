@@ -1,8 +1,4 @@
 <?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - OWASP (no date) Cross-Site Request Forgery Prevention Cheat Sheet (hidden token field). https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-//   - MDN Web Docs (no date) <a>: mailto: links. https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
 // The content of one adoption request card on requests.php. Needs $request (a row from requestSelect()).
 // It is its own template because the same HTML is used when the page loads AND when js/main.js
 // replaces the card after a stage button was pressed (see requests.php, JSON answer).

@@ -1,7 +1,4 @@
 <?php
-// Source:
-//   - Badge styling follows the existing .badge classes in css/style.css
-//   - MDN Web Docs (no date) title attribute. https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/title
 // Shows who is offering the pet. Needs $pet (from petSelect()).
 ?>
 <?php if (isPrivateRehoming($pet)): ?>

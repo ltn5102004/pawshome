@@ -1,5 +1,4 @@
-<?php // Source: MDN Web Docs (no date) aria-pressed (toggle button) and ARIA live regions (role="status"). Heart icon is an SVG path drawn for this project. ?>
-<?php // https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/status_role ?>
+<?php // Heart icon is an SVG path drawn for this project. ?>
 <?php // Heart button to save / unsave a pet. Needs $pet and $favouriteIds (ids of the pets this member has saved). ?>
 <?php $saved = in_array($pet['id'], $favouriteIds); ?>
 <?php // .favourite-wrap holds the button AND the small message that js/main.js shows under it for 5 seconds ?>

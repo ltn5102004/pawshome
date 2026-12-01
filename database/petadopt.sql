@@ -1,9 +1,3 @@
--- Source:
---   - MySQL (no date) CREATE TABLE Statement, MySQL 8.0 Reference Manual. https://dev.mysql.com/doc/refman/8.0/en/create-table.html
---   - MySQL (no date) FOREIGN KEY Constraints (ON DELETE RESTRICT / CASCADE / SET NULL), MySQL 8.0 Reference Manual. https://dev.mysql.com/doc/refman/8.0/en/create-table-foreign-keys.html
---   - Database design of the lab Jokes system (joke, author, category, joke_category) - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
---   - Many-to-many join table (favourite) adapted from Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint (joke_category table)
---   - Sample passwords are hashed with PHP password_hash (PHP Group, no date)
 -- ============================================================
 -- PawsHome - Pet Adoption Board
 -- COMP1841 Web Programming 1 coursework

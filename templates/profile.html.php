@@ -1,4 +1,3 @@
-<?php // Source: MDN Web Docs (no date) autocomplete attribute (current-password / new-password) and aria-describedby. ?>
 <nav class="breadcrumb" aria-label="Breadcrumb">
 	<a href="myaccount.php">My account</a> <span aria-hidden="true">/</span> <span aria-current="page">Edit profile</span>
 </nav>
@@ -58,7 +57,7 @@
 	</section>
 </div>
 
-<?php // Delete account: danger zone. Source: MDN Web Docs (no date) <details>, <fieldset> and the required attribute. https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/required ?>
+<?php // Delete account: danger zone. ?>
 <section class="panel danger-zone" aria-labelledby="delete-heading">
 	<h2 id="delete-heading">Delete my account</h2>
 

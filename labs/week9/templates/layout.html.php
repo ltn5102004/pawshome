@@ -11,7 +11,6 @@
             <ul>
                 <li><a href="index.php">Home</a></li>
                 <li><a href="jokes.php">Jokes List</a></li>
-                <!-- <li><a href="addjoke.php">Add a new joke</a></li> moved to the admin area -->
                 <li><a href="contact.php">Contact us</a></li>
                 <li><a href="admin/jokes.php">Admin</a></li>
             </ul>

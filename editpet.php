@@ -1,11 +1,4 @@
 <?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint
-//   - PHP Group (no date) PDO - Exceptions and errors (try / catch PDOException), PHP Manual. https://www.php.net/manual/en/pdo.error-handling.php
-//   - Generic update() adapted from Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint
-//   - Image upload adapted from W3Schools (no date) PHP File Upload. https://www.w3schools.com/php/php_file_upload.asp
-//   - PHP Group (no date) header() - redirect with Location then exit, PHP Manual. https://www.php.net/manual/en/function.header.php
 include 'includes/Functions.php';
 requireLogin();
 
@@ -72,12 +65,15 @@ try {
 			// A new review starts with no note; an admin's edit keeps the note that is already there
 			$fields['reviewnote'] = isAdmin() ? $saved['reviewnote'] : null;
 			update($pdo, 'pet', 'id', $fields);
+			// The pet has just been marked Adopted: close the other open requests and tell those adopters
+			$closed = ($fields['status'] == 'Adopted' && $saved['status'] != 'Adopted') ? closeOpenRequests($pdo, $saved['id']) : 0;
+			$note = $closed ? ' ' . $closed . ' open adoption ' . ($closed == 1 ? 'request was' : 'requests were') . ' closed and the adopters were emailed.' : '';
 			if ($fields['approval'] == 'Pending' && $saved['approval'] == 'Approved') {
-				setFlash(trim($pet['name']) . ' has been updated and sent for review again.');
+				setFlash(trim($pet['name']) . ' has been updated and sent for review again.' . $note);
 			} elseif ($fields['approval'] == 'Pending') {
-				setFlash(trim($pet['name']) . ' has been updated and is waiting for review.');
+				setFlash(trim($pet['name']) . ' has been updated and is waiting for review.' . $note);
 			} else {
-				setFlash(trim($pet['name']) . ' has been updated.');
+				setFlash(trim($pet['name']) . ' has been updated.' . $note);
 			}
 			redirect('pet.php?id=' . $saved['id']);
 		}

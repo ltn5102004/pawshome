@@ -3,9 +3,6 @@
 // POST + CSRF only. Nobody can withdraw somebody else's request. If the request had been approved, the pet is
 // freed again (Reserved -> Available) unless another request for it is approved. Once the pet has actually been
 // adopted the request is history and cannot be withdrawn.
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - OWASP (no date) Cross-Site Request Forgery Prevention Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
 include 'includes/Functions.php';
 requireLogin();
 

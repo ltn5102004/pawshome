@@ -2,11 +2,6 @@
 // "Forgot your password?" (controller) - LIM-03 fix, 22 Nov 2026.
 // The page always shows the SAME message, whether or not the email has an account, so it cannot be used to find
 // out who is registered. The email holds a one-time link that works for 30 minutes.
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - OWASP (no date) Forgot Password Cheat Sheet (same response for every email, random token, expiry, single use).
-//     https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
-//   - PHP Group (no date) filter_var with FILTER_VALIDATE_EMAIL, PHP Manual. https://www.php.net/manual/en/filter.examples.validation.php
 include 'includes/Functions.php';
 
 try {

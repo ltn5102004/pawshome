@@ -1,11 +1,3 @@
-<?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - MDN Web Docs (no date) <fieldset> and <legend> (radio buttons). https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset
-//   - MDN Web Docs (no date) Client-side form validation (required). https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation
-//   - OWASP (no date) Cross-Site Request Forgery Prevention Cheat Sheet (hidden token field). https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-//   - W3C WAI (no date) ARIA Authoring Practices Guide - Breadcrumb Pattern. https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/
-?>
 <nav class="breadcrumb" aria-label="Breadcrumb">
 	<a href="myaccount.php">My account</a> <span aria-hidden="true">/</span> <span aria-current="page">Adopter profile</span>
 </nav>

@@ -1,10 +1,5 @@
 <?php
 // Create / edit the adopter profile (controller).
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - Generic insert() / update() adapted from Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint
-//   - PHP Group (no date) PDO - Exceptions and errors (try / catch PDOException), PHP Manual. https://www.php.net/manual/en/pdo.error-handling.php
-//   - OWASP (no date) Unvalidated Redirects and Forwards Cheat Sheet (safeBackUrl). https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html
 include 'includes/Functions.php';
 requireLogin();
 

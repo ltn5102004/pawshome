@@ -1,13 +1,6 @@
 <?php
 // Adoption requests for the pets I am responsible for (controller).
 // Who sees a request: the owner of a private rehoming pet, or the staff of the pet's shelter.
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - Generic update() adapted from Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint
-//   - PHP Group (no date) PDO - Exceptions and errors (try / catch PDOException), PHP Manual. https://www.php.net/manual/en/pdo.error-handling.php
-//   - Post / Redirect / Get pattern: PHP Group (no date) header(), PHP Manual. https://www.php.net/manual/en/function.header.php
-//   - MDN Web Docs (no date) Using the Fetch API (JSON answer for js/main.js). https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
-//   - OWASP (no date) Authorization Cheat Sheet (check permission on the server for every action). https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
 include 'includes/Functions.php';
 requireLogin();
 

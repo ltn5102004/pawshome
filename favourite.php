@@ -2,11 +2,6 @@
 // Save / unsave a favourite pet (controller).
 // Works in two ways: a normal form post (redirect + message at the top of the page) and a fetch request from
 // js/main.js (JSON answer, no page reload, the message appears under the heart button).
-// Source:
-//   - Controller structure from COMP1841 lab materials; generic insert() adapted from Butler and Yank (2017);
-//     many-to-many join table idea adapted from Butler and Yank (2017) (joke_category table).
-//   - MDN Web Docs (no date) Using the Fetch API. https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
-//   - PHP Group (no date) json_encode, PHP Manual (see jsonResponse in includes/Functions.php). https://www.php.net/manual/en/function.json-encode.php
 include 'includes/Functions.php';
 
 // A fetch request cannot follow a redirect to the login page, so it gets a JSON answer instead

@@ -3,11 +3,11 @@ include '../includes/DatabaseConnection.php';
 include '../includes/DatabaseFunctions.php';
 try{
     if(isset($_POST['joketext'])){
-        insertJoke($pdo, $_POST['joketext'], $_POST['authorid'], $_POST['categoryid']);
+        insertJoke($connection, $_POST['joketext'], $_POST['authorid'], $_POST['categoryid']);
         header('location: jokes.php');
     }else{
-        $authors = allAuthors($pdo);
-        $categories = allCategories($pdo);
+        $authors = allAuthors($connection);
+        $categories = allCategories($connection);
         $title = 'Add a new joke';
 
         ob_start();

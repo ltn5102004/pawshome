@@ -1,65 +1,54 @@
 <?php
-// Function library - based on DatabaseFunctions.php from the Week 9 lecture (COMP1841, Moodle)
-// and Butler & Yank (2017) PHP & MySQL: Novice to Ninja, pp.228-246
 
-##REUSABLE QUERY FUNCTION##
-
-function query($pdo, $sql, $parameters = []) {
-    $query = $pdo->prepare($sql);
+function query($connection, $sql, $parameters = []) {
+    $query = $connection->prepare($sql);
     $query->execute($parameters);
     return $query;
 }
 
-##JOKE FUNCTIONS##
-
-function getJoke($pdo, $id) {
+function getJoke($connection, $id) {
     $parameters = [':id' => $id];
-    $query = query($pdo, 'SELECT * FROM joke WHERE id = :id', $parameters);
+    $query = query($connection, 'SELECT * FROM joke WHERE id = :id', $parameters);
     return $query->fetch();
 }
 
-function totalJokes($pdo) {
-    $query = query($pdo, 'SELECT COUNT(*) FROM joke');
+function totalJokes($connection) {
+    $query = query($connection, 'SELECT COUNT(*) FROM joke');
     $row = $query->fetch();
     return $row[0];
 }
 
-// LEFT JOIN on author so jokes whose author was deleted (authorid = NULL) are still listed
-function allJokes($pdo) {
-    $jokes = query($pdo, 'SELECT joke.id, joketext, jokedate, name, email, categoryName FROM joke
+function allJokes($connection) {
+    $jokes = query($connection, 'SELECT joke.id, joketext, jokedate, name, email, categoryName FROM joke
     LEFT JOIN author ON joke.authorid = author.id
     INNER JOIN category ON joke.categoryid = category.id');
     return $jokes->fetchAll();
 }
 
-function insertJoke($pdo, $joketext, $authorid, $categoryid) {
+function insertJoke($connection, $joketext, $authorid, $categoryid) {
     $query = 'INSERT INTO joke (joketext, jokedate, authorid, categoryid)
     VALUES (:joketext, CURDATE(), :authorid, :categoryid)';
     $parameters = [':joketext' => $joketext, ':authorid' => $authorid, ':categoryid' => $categoryid];
-    query($pdo, $query, $parameters);
+    query($connection, $query, $parameters);
 }
 
-function updateJoke($pdo, $jokeId, $joketext) {
+function updateJoke($connection, $jokeId, $joketext) {
     $query = 'UPDATE joke SET joketext = :joketext WHERE id = :id';
     $parameters = [':joketext' => $joketext, ':id' => $jokeId];
-    query($pdo, $query, $parameters);
+    query($connection, $query, $parameters);
 }
 
-function deleteJoke($pdo, $id) {
+function deleteJoke($connection, $id) {
     $parameters = [':id' => $id];
-    query($pdo, 'DELETE FROM joke WHERE id = :id', $parameters);
+    query($connection, 'DELETE FROM joke WHERE id = :id', $parameters);
 }
 
-##AUTHOR FUNCTIONS##
-
-function allAuthors($pdo) {
-    $authors = query($pdo, 'SELECT * FROM author');
+function allAuthors($connection) {
+    $authors = query($connection, 'SELECT * FROM author');
     return $authors->fetchAll();
 }
 
-##CATEGORY FUNCTIONS##
-
-function allCategories($pdo) {
-    $categories = query($pdo, 'SELECT * FROM category');
+function allCategories($connection) {
+    $categories = query($connection, 'SELECT * FROM category');
     return $categories->fetchAll();
 }

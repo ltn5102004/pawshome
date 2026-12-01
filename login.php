@@ -1,10 +1,4 @@
 <?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint
-//   - PHP Group (no date) PDO - Exceptions and errors (try / catch PDOException), PHP Manual. https://www.php.net/manual/en/pdo.error-handling.php
-//   - PHP Group (no date) password_verify, PHP Manual. https://www.php.net/manual/en/function.password-verify.php
-//   - PHP Group (no date) session_regenerate_id, PHP Manual. https://www.php.net/manual/en/function.session-regenerate-id.php
 include 'includes/Functions.php';
 
 // Someone who is already logged in has no reason to see the log in form (they would only end up in two accounts)

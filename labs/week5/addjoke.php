@@ -8,7 +8,7 @@ if(isset($_POST['joketext'])){
         jokedate = CURDATE(),
         authorid = :authorid,
         categoryid = :categoryid';
-        $stmt = $pdo->prepare($sql);
+        $stmt = $connection->prepare($sql);
         $stmt->bindValue(':joketext', $_POST['joketext']);
         $stmt->bindValue(':authorid', $_POST['authorid']);
         $stmt->bindValue(':categoryid', $_POST['categoryid']);
@@ -23,9 +23,9 @@ if(isset($_POST['joketext'])){
         include 'includes/DatabaseConnection.php';
 
         $sql_a = 'SELECT id, name FROM author';
-        $authors = $pdo->query($sql_a);
+        $authors = $connection->query($sql_a);
         $sql_c = 'SELECT id, categoryName FROM category';
-        $categories = $pdo->query($sql_c);
+        $categories = $connection->query($sql_c);
         $title = 'Add a new joke';
 
         ob_start();

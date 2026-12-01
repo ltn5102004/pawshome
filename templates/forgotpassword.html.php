@@ -1,9 +1,3 @@
-<?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - MDN Web Docs (no date) HTML attribute: autocomplete. https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete
-//   - OWASP (no date) Forgot Password Cheat Sheet (one message for every email). https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
-?>
 <section class="panel narrow small">
 	<h1>Forgot your password?</h1>
 

@@ -1,7 +1,5 @@
 <?php
 // Edit profile / change password (controller).
-// Source: PHP Group (no date) password_verify, password_hash and session_regenerate_id, PHP Manual;
-//         PHP Group (no date) filter_var with FILTER_VALIDATE_EMAIL, PHP Manual; controller structure from COMP1841 lab materials.
 include 'includes/Functions.php';
 requireLogin();
 
@@ -25,8 +23,6 @@ try {
 			$user['email'] = getValue($_POST, 'email');
 			// LIM-02 fix (22 Nov 2026): a new email address needs the current password, so someone who finds
 			// the computer still logged in cannot take over the account by changing its email.
-			// Source: OWASP (no date) Authentication Cheat Sheet - "Require re-authentication for sensitive features".
-			//         https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
 			$emailChanged = strcasecmp($oldEmail, $user['email']) != 0;
 			if ($emailChanged && !password_verify(getValue($_POST, 'current', '', false), $user['password'])) {
 				$detailErrors[] = 'To change your email address, please enter your current password.';

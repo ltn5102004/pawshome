@@ -1,8 +1,4 @@
 <?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - MDN Web Docs (no date) CSS grid layout (cards). https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
-//   - PHP Group (no date) htmlspecialchars, PHP Manual (via html() in includes/Functions.php). https://www.php.net/manual/en/function.htmlspecialchars.php
 // Needs $data from dashboardData().
 $p = $data['pets']; $r = $data['requests']; $u = $data['users']; $s = $data['shelters'];
 // Things that need the admin, with a link to where they are handled. Only items with a number above 0 are "open".

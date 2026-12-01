@@ -1,11 +1,5 @@
 <?php
 // Admin review queue: approve or reject listings (controller).
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - Generic update() adapted from Butler, T. and Yank, K. (2017) PHP & MySQL: Novice to Ninja. 6th edn. SitePoint
-//   - PHP Group (no date) PDO - Exceptions and errors (try / catch PDOException), PHP Manual. https://www.php.net/manual/en/pdo.error-handling.php
-//   - Moderation queue idea: listings are hidden until a person with authority has approved them
-//     (pre-moderation) - see Wikipedia contributors (no date) Moderation system. https://en.wikipedia.org/wiki/Moderation_system
 include '../includes/Functions.php';
 requireAdmin();
 

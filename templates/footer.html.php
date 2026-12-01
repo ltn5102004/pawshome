@@ -1,5 +1,5 @@
 <?php // Site footer, included at the bottom of layout.html.php so it is the same on every public page ?>
-<?php // Source: MDN Web Docs (no date) <footer> and <nav> elements, aria-labelledby; layout in css/style.css (CSS grid). ?>
+<?php // layout in css/style.css (CSS grid) ?>
 <footer class="site-footer site-footer-full">
 	<div class="container footer-grid">
 		<div class="footer-about">
@@ -57,7 +57,7 @@
 </footer>
 
 <!-- Round "back to top" button. It is hidden until the page is scrolled (see js/main.js) -->
-<!-- Source: adapted from W3Schools (no date) How To - Scroll Back To Top Button; arrow icon adapted from Google (no date) Material Icons "arrow_upward" (Apache License 2.0). -->
+<!-- Back to top button. Arrow icon: Google Material Icons "arrow_upward" (Apache License 2.0) -->
 <a href="#main" class="to-top" id="to-top" aria-label="Back to top" title="Back to top">
 	<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z" fill="currentColor"/></svg>
 </a>

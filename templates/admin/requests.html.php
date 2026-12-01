@@ -1,13 +1,3 @@
-<?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - MDN Web Docs (no date) HTML table accessibility (caption, scope). https://developer.mozilla.org/en-US/docs/Learn/HTML/Tables/Advanced
-//   - Coyier, C. (2011) Responsive Data Tables, CSS-Tricks. https://css-tricks.com/responsive-data-tables/
-//   - MDN Web Docs (no date) <details>: The Details disclosure element (adopter profile opens on demand). https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details
-//   - MDN Web Docs (no date) <a>: mailto: and tel: links. https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
-//   - OWASP (no date) Cross-Site Request Forgery Prevention Cheat Sheet (hidden token field). https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-//   - PHP Group (no date) htmlspecialchars, PHP Manual (via html() in includes/Functions.php). https://www.php.net/manual/en/function.htmlspecialchars.php
-?>
 <header class="admin-head">
 	<div>
 		<h1>Adoption requests</h1>

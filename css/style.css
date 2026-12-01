@@ -25,15 +25,6 @@
    Accessibility: every pair checked with the WCAG 2.2 formula (table in docs/colour-system.md);
    colour is never the only signal (badges have words, ticks / crosses, icons).
 
-   Sources:
-   Pantone (2025) PANTONE 11-4201 Cloud Dancer - Color of the Year 2026. https://www.pantone.com/color-of-the-year/2026
-   W3C (2023) WCAG 2.2 Understanding 1.4.1 Use of Color, 1.4.3 Contrast (Minimum), 1.4.11 Non-text Contrast.
-     https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
-   Google (no date) Material Design 3 - Color roles; Design tokens. https://m3.material.io/styles/color/roles
-   MDN Web Docs (no date) hsl() CSS function; Using CSS custom properties. https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/hsl
-   Gordon, K. (2021) Using Color to Enhance Your Design, Nielsen Norman Group. https://www.nngroup.com/articles/color-enhance-design/
-   Raikwar, H. (2023) Master UI design: Enhance aesthetics with the 60-30-10 rule, LogRocket. https://blog.logrocket.com/ux-design/60-30-10-rule
-   WebAIM (no date) Contrast and Color Accessibility. https://webaim.org/articles/contrast/
    ========================================================== */
 :root {
 	/* ----- Layer 1: primitives ----- */
@@ -154,8 +145,7 @@ body {
 }
 
 /* Anything with the hidden attribute stays hidden, even when a rule below gives it a display value
-   (img { display: block } was showing the empty photo preview's alt text on the add-pet form).
-   Source: MDN Web Docs (no date) hidden global attribute. https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/hidden */
+   (img { display: block } was showing the empty photo preview's alt text on the add-pet form). */
 [hidden] {
 	display: none !important;
 }
@@ -216,7 +206,6 @@ main:focus {
 	outline: none;
 }
 
-/* Source: WebAIM (no date) Invisible Content Just for Screen Reader Users; WebAIM (no date) Skip Navigation Links. */
 /* ---------- Accessibility helpers ---------- */
 .skip-link {
 	position: absolute;
@@ -246,12 +235,11 @@ main:focus {
 	border: 0;
 }
 
-/* Source: MDN Web Docs (no date) position: sticky, Flexbox and media queries. */
 /* ---------- Header and navigation ---------- */
 .site-header {
 	background: var(--glass);
 	-webkit-backdrop-filter: saturate(160%) blur(10px);
-	backdrop-filter: saturate(160%) blur(10px);   /* MDN Web Docs (no date) backdrop-filter. https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter */
+	backdrop-filter: saturate(160%) blur(10px);
 	border-bottom: 1px solid var(--color-border);
 	color: var(--color-text);
 	position: sticky;
@@ -630,6 +618,23 @@ main:focus {
 	margin: 0;
 }
 
+/* two buttons side by side in a section heading (shelter staff: Edit shelter details + Add a pet) */
+.section-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+/* "12 pets have found a home through PawsHome" on the Shelters page */
+.adopted-count {
+	margin: 0.25rem 0 0.75rem;
+	color: var(--muted);
+}
+.adopted-count strong {
+	color: var(--color-text);
+	font-size: 1.1rem;
+}
+
 .lead {
 	font-size: 1.1rem;
 	color: var(--muted);
@@ -660,7 +665,6 @@ main:focus {
 	text-align: center;
 }
 
-/* Source: MDN Web Docs (no date) CSS grid layout and aspect-ratio. */
 /* ---------- Cards and grid ---------- */
 .grid {
 	display: grid;
@@ -1100,7 +1104,6 @@ td.actions .inline-form {
 	margin: 0.2rem 0;
 }
 
-/* Source: MDN Web Docs (no date) CSS grid layout (grid-template-columns) and media queries. */
 /* Public site footer: 1 column on phones, 2 on tablets, 4 on desktop */
 .site-footer-full {
 	padding: 2.5rem 0 0;
@@ -1184,7 +1187,6 @@ td.actions .inline-form {
 	color: var(--color-on-dark-muted);
 }
 
-/* Source: MDN Web Docs (no date) prefers-reduced-motion. */
 /* Respect users who prefer less movement */
 @media (prefers-reduced-motion: reduce) {
 	* {
@@ -1248,7 +1250,6 @@ td.actions .inline-form {
 	fill: currentColor;
 }
 
-/* Source: adapted from W3Schools (no date) How To - CSS Pagination. */
 /* ---------- Pagination ---------- */
 .pagination {
 	display: flex;
@@ -1306,7 +1307,6 @@ td.actions .inline-form {
 		align-items: start;
 	}
 }
-/* Source: adapted from W3Schools (no date) How To - Scroll Back To Top Button; MDN Web Docs (no date) position: fixed. */
 /* ---------- Round "back to top" button (shown by js/main.js when scrolling) ---------- */
 .to-top {
 	position: fixed;
@@ -1334,7 +1334,6 @@ td.actions .inline-form {
 @media (min-width: 900px) { .to-top { right: 2rem; bottom: 2rem; width: 52px; height: 52px; } }
 
 /* ---------- Photo credit under the pet photo ---------- */
-/* Source: MDN Web Docs (no date) <figure> and <figcaption>. https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figcaption */
 .pet-figure { margin: 0; }
 .photo-credit { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
 .photo-credit a { color: var(--muted); }
@@ -1342,9 +1341,6 @@ td.actions .inline-form {
 
 /* ==========================================================
    Pet details, trust badges, advanced filters, request tracker
-   Source: MDN Web Docs (no date) Flexbox and CSS grid layout;
-           MDN Web Docs (no date) ::before pseudo-element and the content property.
-           https://developer.mozilla.org/en-US/docs/Web/CSS/::before
    Colours reuse the variables at the top of this file (WCAG AA contrast).
    ========================================================== */
 
@@ -1426,8 +1422,6 @@ td.actions .inline-form {
 .request-message { margin: 0.6rem 0; padding: 0.6rem 1rem; border-left: 4px solid var(--primary); background: var(--bg); border-radius: 0 8px 8px 0; }
 
 /* ---------- Message under the heart button (shown for 5 seconds by js/main.js) ---------- */
-/* Source: MDN Web Docs (no date) position: absolute, ::after and CSS transitions.
-           https://developer.mozilla.org/en-US/docs/Web/CSS/position */
 .favourite-wrap { position: relative; display: inline-block; }
 .favourite-note, .action-note {
 	position: absolute;
@@ -1497,11 +1491,6 @@ td.actions .action-note::after { left: 15px; right: auto; }
 
 /* ==========================================================
    ADMIN AREA (redesign) - everything below only applies to pages with <body class="admin">
-   Source: MDN Web Docs (no date) CSS grid layout. https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
-           MDN Web Docs (no date) position: sticky. https://developer.mozilla.org/en-US/docs/Web/CSS/position
-           Coyier, C. (2011) Responsive Data Tables, CSS-Tricks (tables become cards on phones, labels from data-label).
-           https://css-tricks.com/responsive-data-tables/
-           MDN Web Docs (no date) attr(). https://developer.mozilla.org/en-US/docs/Web/CSS/attr
    ========================================================== */
 .admin { --admin-side: var(--color-primary-strong); --admin-side-text: hsl(0 0% 100% / 0.82); background: var(--color-bg); }
 
@@ -1513,8 +1502,7 @@ td.actions .action-note::after { left: 15px; right: auto; }
 .admin-brand-row .brand small { display: block; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; font-weight: 600; }
 .admin .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
 /* the menu button sits on the dark admin sidebar, so its three bars and border must be light (they were ink on ink, invisible).
-   Fixed 22 Nov 2026 after compatibility test C-06. Source: W3C (2023) Understanding SC 1.4.11 Non-text Contrast.
-   https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html */
+   Fixed 22 Nov 2026 after compatibility test C-06. */
 .admin-sidebar .nav-toggle { border-color: var(--color-on-dark-muted); }
 .admin-sidebar .nav-toggle-bar, .admin-sidebar .nav-toggle-bar::before, .admin-sidebar .nav-toggle-bar::after { background: var(--color-on-dark); }
 .admin-nav { display: none; padding: 1rem 0 0.5rem; }
@@ -1598,7 +1586,7 @@ a.cell-sub { color: var(--primary); }
 .message-list .admin-card { margin-bottom: 0; }
 .message-body { white-space: normal; }
 
-/* phones: each table row becomes a small card (also the pet tables in My account; :is() - MDN Web Docs (no date) :is(). https://developer.mozilla.org/en-US/docs/Web/CSS/:is), each cell shows its heading on the left */
+/* phones: each table row becomes a small card (also the pet tables in My account; :is()), each cell shows its heading on the left */
 @media (max-width: 760px) {
 	:is(.admin-table, .data-table) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 	.admin-table, .admin-table tbody, .admin-table tr, .admin-table td, .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
@@ -1616,9 +1604,6 @@ a.cell-sub { color: var(--primary); }
    Each kind of user has its own colour so people always know "where" they are:
    adopter = teal, pet owner = coral, shelter staff = blue, admin = dark teal.
    All text colours checked for WCAG AA (4.5:1) with the WebAIM contrast formula.
-   Source: MDN Web Docs (no date) Using CSS custom properties. https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties
-           MDN Web Docs (no date) linear-gradient() and radial-gradient(). https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/linear-gradient
-           WebAIM (no date) Contrast Checker. https://webaim.org/resources/contrastchecker/
    ========================================================== */
 
 
@@ -1717,7 +1702,7 @@ a.cell-sub { color: var(--primary); }
 .todo-icon.tone-warning { background: var(--color-warning-soft); color: var(--color-warning-text); }
 .todo-icon.tone-info { background: var(--color-info-soft); color: var(--color-info-text); }
 .todo-icon.tone-error { background: var(--color-error-soft); color: var(--color-error-text); }
-/* :has() - MDN Web Docs (no date) :has(). https://developer.mozilla.org/en-US/docs/Web/CSS/:has */
+/* :has() */
 .admin-table tbody tr:has(.badge-new) td:first-child, .admin-table tbody tr:has(.badge-pending) td:first-child { box-shadow: inset 4px 0 0 var(--color-info); }
 
 /* ==========================================================
@@ -1726,8 +1711,6 @@ a.cell-sub { color: var(--primary); }
    neutral = closed or just a category. Words are always inside the badge, and success / error also
    get a tick or a cross, so colour is never the only signal (WCAG 1.4.1).
    The "/ ''" part gives the symbol an empty text alternative, so screen readers only read the word.
-   Source: W3C (2023) Understanding SC 1.4.1 Use of Color. https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
-           MDN Web Docs (no date) content - alternative text. https://developer.mozilla.org/en-US/docs/Web/CSS/content
    ========================================================== */
 .badge-available, .badge-approved, .badge-verified { background: var(--color-success-soft); color: var(--color-success-text); }
 .badge-new, .badge-reserved, .badge-staff { background: var(--color-info-soft); color: var(--color-info-text); }
@@ -1740,8 +1723,7 @@ a.cell-sub { color: var(--primary); }
 
 /* alerts: an icon as well as the colour.
    The icon is positioned in the left padding, so text, links and <strong> inside the alert flow as one paragraph.
-   (Fixed 22 Nov 2026: a flex layout here split "text <a>link</a> text" into separate columns.)
-   Source: MDN Web Docs (no date) position. https://developer.mozilla.org/en-US/docs/Web/CSS/position */
+   (Fixed 22 Nov 2026: a flex layout here split "text <a>link</a> text" into separate columns.) */
 .alert { position: relative; padding-left: 2.9rem; }
 .alert::before { position: absolute; left: 0.9rem; top: 0.85rem; display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 50%;
 	font-weight: 800; font-size: 0.9rem; color: var(--color-on-color); }
@@ -1761,7 +1743,6 @@ a.cell-sub { color: var(--primary); }
 /* ==========================================================
    YOUTHFUL TOUCHES - tight bold headings (fashion style), violet progress, pastel stat chips
    Pastels are tints with the same lightness, so several of them can be used together without clashing.
-   Source: MDN Web Docs (no date) letter-spacing; radial-gradient(). https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/radial-gradient
    ========================================================== */
 h1, h2 { letter-spacing: -0.025em; }
 h1 { font-weight: 800; }
@@ -1799,13 +1780,6 @@ h1 { font-weight: 800; }
    a lime highlighter on key words, the active menu item and a thin brand stripe on the header.
    Every text / background pair here was checked: white on violet 6.7:1, on magenta 5.3:1,
    lime on ink 13.8:1, white on night 16.5:1 (WCAG 2.2 AA).
-   Sources: MDN Web Docs (no date) linear-gradient(); radial-gradient(); border-image; box-decoration-break; ::selection; drop-shadow().
-              https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/linear-gradient
-              https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-image
-              https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-decoration-break
-              https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::selection
-              https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/drop-shadow
-            Nielsen Norman Group - Gordon, K. (2021) Using Color to Enhance Your Design. https://www.nngroup.com/articles/color-enhance-design/
    ========================================================== */
 /* thin brand stripe across the top of the header and the footer */
 .site-header { border-top: 4px solid transparent; border-image: var(--gradient-brand) 1; }
@@ -1864,7 +1838,6 @@ h1 { font-weight: 800; }
 /* ==========================================================
    LOG OUT BUTTON (LIM-01) - logging out is a small POST form, so the button is made to look exactly like
    the links next to it in the main menu, the footer and the admin sidebar.
-   Source: MDN Web Docs (no date) <button>: The Button element; appearance. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button
    ========================================================== */
 .logout-form { margin: 0; }
 .link-button { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }

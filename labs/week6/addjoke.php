@@ -3,12 +3,11 @@ if (isset($_POST['joketext'])) {
     try {
         include 'includes/DatabaseConnection.php';
 
-        // Slide 3 (part 2): hardcode authorid = 1 for now
         $sql = 'INSERT INTO joke SET
                 joketext = :joketext,
                 jokedate = CURDATE(),
                 authorid = 1';
-        $stmt = $pdo->prepare($sql);
+        $stmt = $connection->prepare($sql);
         $stmt->bindValue(':joketext', $_POST['joketext']);
         $stmt->execute();
         header('location: jokes.php');

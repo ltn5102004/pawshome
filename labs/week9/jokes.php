@@ -3,9 +3,9 @@ try{
     include 'includes/DatabaseConnection.php';
     include 'includes/DatabaseFunctions.php';
 
-    $jokes = allJokes($pdo);
+    $jokes = allJokes($connection);
     $title = 'Joke list';
-    $totalJokes = totalJokes($pdo);
+    $totalJokes = totalJokes($connection);
 
     ob_start();
     include 'templates/jokes.html.php';

@@ -1,14 +1,3 @@
-<?php
-// Source:
-//   - COMP1841 lab materials (Prichard, 2026) - controller / template structure of the Jokes CRUD system
-//   - W3C WAI (no date) ARIA Authoring Practices Guide - Breadcrumb Pattern. https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/
-//   - MDN Web Docs (no date) <dl> description list and <time> element. https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl
-//   - MDN Web Docs (no date) <a>: mailto: and tel: links. https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
-//   - OWASP (no date) Cross-Site Request Forgery Prevention Cheat Sheet (hidden token field). https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-//   - MDN Web Docs (no date) Client-side form validation (required, minlength, maxlength, type=email). https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation
-//   - MDN Web Docs (no date) Window.confirm() - used through data-confirm in js/main.js. https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm
-//   - PHP Group (no date) htmlspecialchars, PHP Manual (via html() in includes/Functions.php). https://www.php.net/manual/en/function.htmlspecialchars.php
-?>
 <nav class="breadcrumb" aria-label="Breadcrumb">
 	<a href="pets.php">Find a pet</a> <span aria-hidden="true">/</span> <span aria-current="page"><?=html($pet['name'])?></span>
 </nav>
@@ -29,8 +18,7 @@
 <article class="pet-detail">
 	<figure class="pet-figure">
 		<img class="pet-photo" src="<?=html(imagePath($pet['image']))?>" alt="Photo of <?=html($pet['name'])?> the <?=html(strtolower($pet['speciesname']))?>" width="600" height="450">
-		<?php // Creative Commons licences require the photographer and licence to be shown with the photo.
-		// Source: Creative Commons (no date) Recommended practices for attribution. https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution ?>
+		<?php // Creative Commons licences require the photographer and licence to be shown with the photo. ?>
 		<?php if (!empty($pet['imagecredit'])): ?>
 			<figcaption class="photo-credit">
 				Photo: <?php if (!empty($pet['imagesource'])): ?><a href="<?=html($pet['imagesource'])?>" rel="noopener" target="_blank"><?=html($pet['imagecredit'])?><span class="visually-hidden"> (opens in a new tab)</span></a><?php else: ?><?=html($pet['imagecredit'])?><?php endif; ?>
@@ -72,7 +60,7 @@
 		<h2>About <?=html($pet['name'])?></h2>
 		<p class="description"><?=nl2br(html($pet['description']))?></p>
 
-		<?php // Source: WebAIM (no date) Invisible Content Just for Screen Reader Users ("Yes:" / "No:" text). https://webaim.org/techniques/css/invisiblecontent/ ?>
+		<?php // "Yes:" / "No:" text for screen reader users ?>
 		<h2>Health</h2>
 		<ul class="check-list">
 			<li class="<?=$pet['vaccinated'] ? 'yes' : 'no'?>"><span class="visually-hidden"><?=$pet['vaccinated'] ? 'Yes: ' : 'No: '?></span>Vaccinated</li>

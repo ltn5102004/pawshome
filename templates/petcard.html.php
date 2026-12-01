@@ -9,12 +9,11 @@
 		</div>
 		<p class="meta"><?=html($pet['breed'] ?: $pet['speciesname'])?> &middot; <?=html($pet['gender'])?> &middot; <?=html($pet['age'])?> <?=$pet['age'] == 1 ? 'year' : 'years'?> &middot; <?=html($pet['size'])?></p>
 		<p class="meta meta-place">
-			<?php // Source: map pin icon adapted from Google (no date) Material Icons "place" (Apache License 2.0). ?>
+			<?php // Map pin icon: Google Material Icons "place" (Apache License 2.0) ?>
 			<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
 			<?=html(placeLabel($pet))?>
 		</p>
 		<?php
-		// Source: MDN Web Docs (no date) <ul> and aria-label. https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label
 		// Small tags for the "good with" options that are true for this pet (the list is left out when there are none)
 		$tags = [];
 		foreach (compatibilityOptions() as $column => $label) {
